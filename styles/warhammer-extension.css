@@ -1,0 +1,338 @@
+.st-warhammer-environment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  color: var(--color-text-primary, inherit);
+  font-size: var(--font-size-14, 14px);
+}
+.st-warhammer-environment .st-we-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--color-border-light-2, #777);
+}
+.st-warhammer-environment button {
+  min-height: 28px;
+  padding: 0.25rem 0.55rem;
+}
+.st-warhammer-environment .st-we-tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+}
+.st-warhammer-environment .st-we-tab.active {
+  border-bottom-color: var(--color-warm-2, #b38a52);
+  font-weight: 700;
+}
+.st-warhammer-environment .st-we-body { display: flex; flex-direction: column; gap: 0.7rem; }
+.st-warhammer-environment label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+.st-warhammer-environment input, .st-warhammer-environment select {
+  width: 100%; min-height: 30px; padding: 0.25rem 0.4rem;
+  color: var(--color-text-primary, inherit);
+  background: var(--color-input-bg, rgba(0,0,0,0.12));
+  border: 1px solid var(--color-border-light-2, #777);
+  border-radius: 3px;
+}
+.st-warhammer-environment h3 { margin: 0; font-size: 1rem; }
+.st-warhammer-environment .st-we-toolbar,
+.st-warhammer-environment .st-we-section-heading,
+.st-warhammer-environment .st-we-footer,
+.st-warhammer-environment .st-we-location-row,
+.st-warhammer-environment .st-we-biome-row,
+.st-warhammer-environment .st-we-weather-row {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.st-warhammer-environment .st-we-grow { flex: 1; }
+.st-warhammer-environment .st-we-season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+.st-warhammer-environment .st-we-section-heading { justify-content: space-between; margin-top: 0.35rem; }
+.st-warhammer-environment .st-we-biomes,
+.st-warhammer-environment .st-we-location-list,
+.st-warhammer-environment .st-we-weather-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.st-warhammer-environment .st-we-biome-row input { flex: 1; }
+.st-warhammer-environment .st-we-location-row { justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid var(--color-border-light-2, #777); }
+.st-warhammer-environment .st-we-location-row small { display: block; opacity: 0.7; margin-top: 0.15rem; }
+.st-warhammer-environment .st-we-weather-row { padding: 0.25rem 0; }
+.st-warhammer-environment .st-we-weather-icon { width: 1.5rem; text-align: center; opacity: 0.8; }
+.st-warhammer-environment .st-we-footer { justify-content: space-between; border-top: 1px solid var(--color-border-light-2, #777); padding-top: 0.5rem; }
+.st-warhammer-environment .st-we-footer > div { display: flex; gap: 0.35rem; }
+.st-warhammer-environment .st-we-status, .st-warhammer-environment .hint { opacity: 0.7; font-size: 0.85em; }
+.st-warhammer-environment .st-we-add-location { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem; border: 1px solid var(--color-border-light-2, #777); border-radius: 4px; }
+.st-warhammer-environment .st-we-add-location[hidden] { display: none; }
+.st-warhammer-environment .primary { font-weight: 700; }
+
+.st-warhammer-environment .st-we-weather-row { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0; border-bottom: 1px solid var(--color-border-light-2, #777); }
+.st-warhammer-environment .st-we-weather-swatch { flex: 0 0 1.15rem; width: 1.15rem; height: 1.15rem; border: 1px solid var(--color-border-light-2, #777); border-radius: 3px; }
+.st-warhammer-environment .st-we-weather-label { flex: 1; min-width: 0; }
+.st-warhammer-environment .st-we-weather-label small { display: block; opacity: 0.7; margin-top: 0.15rem; overflow-wrap: anywhere; }
+.st-warhammer-environment .st-we-weather-editor { display: flex; flex-direction: column; gap: 0.55rem; }
+.st-warhammer-environment .st-we-weather-editor h3 { margin-top: 0.5rem; border-bottom: 1px solid var(--color-border-light-2, #777); padding-bottom: 0.2rem; }
+.st-warhammer-environment .st-we-weather-editor input[type="color"] { min-height: 34px; padding: 2px; }
+.st-warhammer-environment .st-we-inline-label { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.st-warhammer-environment .st-we-inline-label input[type="checkbox"] { width: auto; min-height: auto; }
+
+.st-warhammer-environment .st-we-preview-button { align-self: flex-start; user-select: none; touch-action: none; }
+.st-warhammer-environment .st-we-preview-button:active { background: var(--button-hover-background-color, rgba(180, 140, 80, 0.25)); }
+
+
+/* Keep long catalog and editor content inside the application viewport. */
+#st-warhammer-environment {
+  max-height: 88vh;
+}
+#st-warhammer-environment .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(88vh - 3rem);
+  overflow: hidden;
+}
+#st-warhammer-environment .st-warhammer-environment {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+#st-warhammer-environment .st-we-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 68vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 0.2rem;
+}
+#st-warhammer-environment .st-we-weather-list,
+#st-warhammer-environment .st-we-weather-editor {
+  min-height: 0;
+}
+#st-warhammer-environment .st-we-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+
+/* Keep long catalog and editor content inside the application viewport. */
+#st-warhammer-environment {
+  max-height: 88vh;
+}
+#st-warhammer-environment .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(88vh - 3rem);
+  overflow: hidden;
+}
+#st-warhammer-environment .st-warhammer-environment {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+#st-warhammer-environment .st-we-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 68vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 0.2rem;
+}
+#st-warhammer-environment .st-we-weather-list,
+#st-warhammer-environment .st-we-weather-editor {
+  min-height: 0;
+}
+#st-warhammer-environment .st-we-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+
+.st-warhammer-environment .st-we-file-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.st-warhammer-environment .st-we-file-picker-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.st-warhammer-environment .st-we-file-picker-row button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Weather editor actions belong to the bottom of the scrollable editor,
+   never to the window header or the color-correction controls. */
+#st-warhammer-environment .st-we-editor-actions {
+  position: static !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border-light-2, #777);
+  background: transparent;
+  flex: 0 0 auto;
+}
+#st-warhammer-environment label.st-we-inline-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2rem;
+}
+#st-warhammer-environment label.st-we-inline-label input[type="checkbox"] {
+  width: auto;
+  min-width: 1rem;
+  min-height: 1rem;
+  margin: 0 0.25rem 0 0;
+  flex: 0 0 auto;
+}
+#st-warhammer-environment .st-we-weather-editor {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+#st-warhammer-environment .st-we-body {
+  scrollbar-width: thin;
+}
+#st-we-weather-tint-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: color;
+}
+
+
+/* Imperial year badge: separate from local weekday/month and day/time line. */
+#imperial-year-badge { display:inline-flex; align-items:center; margin-inline:0.45rem; padding:0.08rem 0.38rem; border:1px solid var(--color-border-light-2,#777); border-radius:3px; background:rgba(0,0,0,0.28); color:inherit; font-weight:700; letter-spacing:0.04em; white-space:nowrap; }
+#imperial-year-badge[hidden] { display:none !important; }
+
+/* Editor actions are a dedicated row outside the scrollable editor body. */
+#st-warhammer-environment .st-we-editor-actions { position:relative !important; inset:auto !important; transform:none !important; float:none !important; clear:both !important; display:flex !important; flex:0 0 auto !important; justify-content:space-between !important; align-items:center !important; gap:0.5rem; width:100%; box-sizing:border-box; margin:0; padding:0.55rem 0 0.65rem; border-top:1px solid var(--color-border-light-2,#777); background:var(--color-cool-5-90,rgba(0,0,0,0.18)); z-index:1; }
+#st-warhammer-environment .st-we-body:has(.st-we-weather-editor) { flex:1 1 0; min-height:0; max-height:68vh; }
+
+/* Custom weather video layer: transparent WebM overlay above the scene canvas. */
+.st-we-custom-weather-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.72;
+}
+
+
+/* Weather editor always opens in a consistent, expanded window. */
+#st-warhammer-environment.st-we-weather-editor-window {
+  width: 760px !important;
+  min-width: 680px;
+}
+#st-warhammer-environment.st-we-weather-editor-window .window-content {
+  height: calc(100% - 3rem);
+  max-height: none;
+  min-height: 0;
+}
+#st-warhammer-environment.st-we-weather-editor-window .st-warhammer-environment {
+  height: 100%;
+  min-height: 0;
+}
+#st-warhammer-environment.st-we-weather-editor-window .st-we-body {
+  flex: 1 1 0;
+  height: 100%;
+  max-height: none !important;
+  min-height: 0;
+  overflow-y: auto;
+}
+#st-warhammer-environment.st-we-weather-editor-window .st-we-editor-actions,
+#st-warhammer-environment.st-we-weather-editor-window .st-we-footer {
+  flex: 0 0 auto;
+}
+
+
+/* ApplicationV2 editor frame: force an expanded, scrollable editing layout. */
+.application.st-we-weather-editor-window {
+  width: 760px !important;
+  min-width: 680px !important;
+  min-height: 620px !important;
+  max-height: calc(100vh - 90px) !important;
+}
+.application.st-we-weather-editor-window > .window-content {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.application.st-we-weather-editor-window .st-warhammer-environment {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.application.st-we-weather-editor-window .st-we-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+}
+.application.st-we-weather-editor-window .st-we-editor-actions,
+.application.st-we-weather-editor-window .st-we-footer {
+  flex: 0 0 auto !important;
+}
+
+
+/* Foundry V14 ApplicationV2 frame variants: keep the weather editor expanded. */
+.window-app.st-we-weather-editor-window,
+.application.st-we-weather-editor-window {
+  width: 760px !important;
+  height: min(820px, calc(100vh - 90px)) !important;
+  min-height: min(620px, calc(100vh - 90px)) !important;
+  max-height: calc(100vh - 90px) !important;
+}
+.window-app.st-we-weather-editor-window > .window-content,
+.application.st-we-weather-editor-window > .window-content {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: calc(100% - 2.5rem) !important;
+  overflow: hidden !important;
+}
+.window-app.st-we-weather-editor-window .st-we-body,
+.application.st-we-weather-editor-window .st-we-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+}
+
+
+/* Keep long Foundry context menus inside the viewport and scrollable.
+   The weather catalog can contain more entries than fit on screen; without
+   this constraint the final presets are clipped below the viewport. */
+.context-menu {
+  max-height: calc(100vh - 1rem) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+.context-menu .context-items {
+  max-height: inherit;
+}
+
+
+/* Month names per planet. */
+#st-warhammer-environment .st-we-month-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.25rem 0.75rem; }
+#st-warhammer-environment .st-we-month-row { display:grid; grid-template-columns:1.4rem minmax(0,1fr) 5rem; gap:0.3rem; align-items:center; }
+#st-warhammer-environment .st-we-month-row span { text-align:right; opacity:0.7; }

@@ -1,0 +1,132 @@
+name: Build and Release Foundry Module
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foundry-module-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f .staging/import.tar.xz ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          import tarfile
+          archive = Path(".staging/import.tar.xz")
+          with tarfile.open(archive, "r:xz") as tar:
+              for item in tar.getmembers():
+                  if not item.isfile():
+                      continue
+                  if item.name == ".github/workflows/release.yml":
+                      continue
+                  target = Path(item.name)
+                  if target.is_absolute() or ".." in target.parts:
+                      raise RuntimeError("Unsafe archive path: " + item.name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  source = tar.extractfile(item)
+                  if source is None:
+                      raise RuntimeError("Could not read " + item.name)
+                  target.write_bytes(source.read())
+          archive.unlink()
+          try:
+              archive.parent.rmdir()
+          except OSError:
+              pass
+          PY
+          fi
+
+      - name: Prepare and validate module
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const repo = process.env.GITHUB_REPOSITORY;
+          const manifest = JSON.parse(fs.readFileSync('module.json', 'utf8'));
+          // The repository name differs from the module ID, which must stay the same for existing worlds.
+          if (manifest.id !== 'st-warhammer-environment') throw new Error('Unexpected module ID');
+          if (!manifest.version) throw new Error('module.json has no version');
+          manifest.url = 'https://github.com/' + repo;
+          manifest.manifest = 'https://github.com/' + repo + '/releases/latest/download/module.json';
+          manifest.download = 'https://github.com/' + repo + '/releases/download/v' + manifest.version + '/module.zip';
+          manifest.bugs = 'https://github.com/' + repo + '/issues';
+          fs.writeFileSync('module.json', JSON.stringify(manifest, null, 2) + '\n');
+          const heading = '## Foundry installation';
+          const block = heading + '\n\nInstall through Foundry using this Manifest URL:\n\nhttps://github.com/' + repo + '/releases/download/v' + manifest.version + '/module.json\n';
+          let readme = fs.existsSync('README.md') ? fs.readFileSync('README.md', 'utf8') : '# ' + (manifest.title || manifest.id) + '\n';
+          const index = readme.indexOf(heading);
+          readme = (index >= 0 ? readme.slice(0, index).trimEnd() : readme.trimEnd()) + '\n\n' + block;
+          fs.writeFileSync('README.md', readme);
+          NODE
+
+          find . -path './.git' -prune -o -path './.build' -prune -o -path './.github' -prune -o -path './.staging' -prune -o \( -name '*.js' -o -name '*.mjs' \) -type f -print0 | while IFS= read -r -d '' f; do
+            node --check "$f"
+          done
+          find . -path './.git' -prune -o -path './.build' -prune -o -path './.github' -prune -o -path './.staging' -prune -o -name '*.json' -type f -print0 | while IFS= read -r -d '' f; do
+            node -e "JSON.parse(require('node:fs').readFileSync(process.argv[1],'utf8'))" "$f"
+          done
+          if [ -f tests/package-validation.mjs ]; then
+            node tests/package-validation.mjs
+          fi
+          if [ -f tests/core.test.mjs ]; then
+            node --test tests/*.test.mjs
+          fi
+
+      - name: Build Foundry package ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .build/package .build/release
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.build/' --exclude='.staging/' --exclude='dist/' --exclude='.gitignore' --exclude='tests/' ./ .build/package/
+          (cd .build/package && zip -X -qr "$GITHUB_WORKSPACE/.build/release/module.zip" *)
+          unzip -tq .build/release/module.zip
+          cp module.json .build/release/module.json
+
+      - name: Commit imported source and prepared manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Foundry module source"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./module.json').version")"
+          TAG="v${VERSION}"
+          git tag -f "$TAG" HEAD
+          git push --force origin "refs/tags/$TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" .build/release/module.zip .build/release/module.json --clobber
+            gh release edit "$TAG" --title "Foundry Module v${VERSION}" --notes-file README.md --latest
+          else
+            gh release create "$TAG" .build/release/module.zip .build/release/module.json \
+              --title "Foundry Module v${VERSION}" \
+              --notes-file README.md \
+              --latest
+          fi
