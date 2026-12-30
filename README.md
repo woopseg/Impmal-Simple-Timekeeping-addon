@@ -32,3 +32,9 @@ If the public file can't be read, the module shows default data and blocks savin
 ## Not done yet
 
 Locations are saved but don't control weather by themselves. Planned: weather generation per location, weather that expires, region overrides, a history view, and effects on characters.
+
+## Foundry installation
+
+Install through Foundry using this Manifest URL:
+
+https://github.com/woopseg/Impmal-Simple-Timekeeping-addon/releases/download/v0.1.28/module.json

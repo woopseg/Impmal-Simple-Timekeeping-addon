@@ -1,0 +1,35 @@
+{
+  "id": "st-warhammer-environment",
+  "title": "Warhammer Planetary Environment for Simple Timekeeping",
+  "description": "A Warhammer 40,000 planetary calendar and environment add-on for Simple Timekeeping. Adds planetary profiles, local calendar options, Imperial chronology, biomes, weather catalog editing and GM-managed weather locations.",
+  "version": "0.1.28",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "simple-timekeeping",
+        "type": "module",
+        "manifest": "https://r2.foundryvtt.com/packages-public/simple-timekeeping/module.json",
+        "compatibility": {
+          "minimum": "3.1.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/warhammer-extension.js"
+  ],
+  "styles": [
+    "styles/warhammer-extension.css"
+  ],
+  "languages": [],
+  "packs": [],
+  "readme": "README.md",
+  "url": "https://github.com/woopseg/Impmal-Simple-Timekeeping-addon",
+  "manifest": "https://github.com/woopseg/Impmal-Simple-Timekeeping-addon/releases/latest/download/module.json",
+  "download": "https://github.com/woopseg/Impmal-Simple-Timekeeping-addon/releases/download/v0.1.28/module.zip",
+  "bugs": "https://github.com/woopseg/Impmal-Simple-Timekeeping-addon/issues"
+}
